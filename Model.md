@@ -1,0 +1,31 @@
+# Model
+
+## Architecture
+
+### Overview
+
+It seems like a transformer should do nicely, specifically a decoder-only transformer, although PyTorch calls it a TransformerEncoder for some reason. These seems to be the most modern version of a RNN. The model will probably be an embedding layer, then possibly a positional encoding layer (more on this later), then several transformer layers, then an output layer. The embedding and output layers are just fully connected layers.
+
+### Inputs
+
+The model will take as input a sequence of "rows," where each rows describes a person's info for one year and contain things like their salary, job title, company, and sector for that year. We may also want to include the year in question, and possibly how many year of experience (or how many years at that position) that person has in the rows of information inputted to the model. By including year data as input, we may be able forego the positional encoding, but it depends somewhat on how we want to handle missing data.
+
+#### Embedding String Fields
+
+We will need some way to turn string fields like job title into vectors. I see two primary ways of doing this, we use a general embedding like word2vec, or we treat it as categorical data and encode them as one-hot vectors. It will be much simpler to do the latter, but our model will only be able to handle a predefined list for that field. Nevertheless, I think that is what we should try first given the complication in trying to do something more general.
+
+### Outputs
+
+The model will output a single value for each row in the sequence. This value will be the model's prediction for this person's salary for next year, based on all rows in the sequence up to and including (but not any ahead of) the corresponding row in the input.
+
+## Implementation
+
+We can use [torch.nn.TransformerEncoder](https://docs.pytorch.org/docs/stable/generated/torch.nn.TransformerEncoder.html#torch.nn.TransformerEncoder) for the transformer layers, and the other pieces should be relatively straight forward.
+
+## Training
+
+Training should also be relatively straightforward, we just need to extract people's career path from our data, use that as the sequence of rows for input to our model, and use their salaries shifted by 1 as the output.
+
+## Interpretation
+
+To actually use the model, a person can give one or more years of their career as the input sequence of the model, then model will predict their salary for the next year, which can be used to create a new element in the sequence to input to the model if you want to predict more years into the future.
