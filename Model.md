@@ -4,7 +4,7 @@
 
 ### Overview
 
-It seems like a transformer should do nicely, specifically a decoder-only transformer, although PyTorch calls it a TransformerEncoder for some reason. These seems to be the most modern version of a RNN. The model will probably be an embedding layer, then possibly a positional encoding layer (more on this later), then several transformer layers, then an output layer. The embedding and output layers are just fully connected layers.
+It seems like a transformer should do nicely, specifically a decoder-only transformer, although PyTorch calls it a TransformerEncoder for some reason. These seems to be the most modern version of a RNN. The model will probably be an embedding layer, then possibly a [positional encoding](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html#positional-encoding) layer (more on this later), then several transformer layers, then an output layer. The embedding and output layers are just fully connected layers.
 
 ### Inputs
 
