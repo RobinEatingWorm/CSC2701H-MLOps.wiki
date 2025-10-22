@@ -8,7 +8,7 @@ It seems like a transformer should do nicely, specifically a decoder-only transf
 
 ### Inputs
 
-The model will take as input a sequence of "rows," where each rows describes a person's info for one year and contain things like their salary, job title, company, and sector for that year. We may also want to include the year in question, and possibly how many year of experience (or how many years at that position) that person has in the rows of information inputted to the model. By including year data as input, we may be able forego the positional encoding, but it depends somewhat on how we want to handle missing data.
+The model will take as input a sequence of "rows," where each rows describes a person's info for one year and contain things like their salary, job title, company, and sector for that year. We may also want to include the year in question, and possibly how many year of experience (or how many years at that position) that person has in the rows of information inputted to the model. By including year data as input, we may be able forego the [positional encoding](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html#positional-encoding), but it depends somewhat on how we want to handle missing data.
 
 #### Embedding String Fields
 
