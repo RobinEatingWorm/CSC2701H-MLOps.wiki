@@ -20,7 +20,7 @@ The model will output a single value for each row in the sequence. This value wi
 
 ## Implementation
 
-We can use [torch.nn.TransformerEncoder](https://docs.pytorch.org/docs/stable/generated/torch.nn.TransformerEncoder.html#torch.nn.TransformerEncoder) for the transformer layers, and the other pieces should be relatively straight forward.
+We can use [torch.nn.TransformerEncoder](https://docs.pytorch.org/docs/stable/generated/torch.nn.TransformerEncoder.html#torch.nn.TransformerEncoder) for the transformer layers, and the other pieces should be relatively straight forward. If need we could do something more advanced, probably either a custom transformer or to speed up training/inference, and for that the [xformers](https://github.com/facebookresearch/xformers) library may be helpful.
 
 ## Training
 
