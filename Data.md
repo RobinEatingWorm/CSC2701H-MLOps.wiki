@@ -23,7 +23,7 @@ Probably the same as the raw data, but possibly with hashed name instead of real
 
 To train the model we'll have to extract all the data for one person together into a sequence, this may be easier if we store hashed names, but I don't know much about databases, so I'm not sure.
 
-We'll also have to convert the text fields (Sector, Job title, Employer) to vectors. This could possibly be part of the model, or a data preprocessing step. We could possibly store them as vectors even, but I'm not sure that's a good idea.
+We'll also have to convert the text fields (Sector, Job title, Employer) to vectors. This could possibly be part of the model, or a data preprocessing step. We could possibly store them as vectors even, but I'm not sure that it's a good idea.
 
 ## Missing Data
 

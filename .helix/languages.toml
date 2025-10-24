@@ -1,0 +1,7 @@
+[[language]]
+name = "markdown"
+language-servers = ["ltex-ls-plus"]
+
+[language-server.ltex-ls-plus]
+timeout = 3600
+config.ltex.additionalRules.enablePickyRules = true

@@ -4,11 +4,11 @@
 
 ### Overview
 
-It seems like a transformer should do nicely, specifically a decoder-only transformer, although PyTorch calls it a TransformerEncoder for some reason. These seems to be the most modern version of a RNN. The model will probably be an embedding layer, then possibly a [positional encoding](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html#positional-encoding) layer (more on this later), then several transformer layers, then an output layer. The embedding and output layers are just fully connected layers.
+It seems like a transformer should do nicely, specifically a decoder-only transformer, although PyTorch calls it a TransformerEncoder for some reason. This seems to be the most modern version of an RNN. The model will probably be an embedding layer, then possibly a [positional encoding](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html#positional-encoding) layer (more on this later), then several transformer layers, then an output layer. The embedding and output layers are just fully connected layers.
 
 ### Inputs
 
-The model will take as input a sequence of "rows," where each row describes a person's info for one year and contain things like their salary, job title, company, and sector for that year. We may also want to include the year in question, and possibly how many year of experience (or how many years at that position) that person has in the rows of information inputted to the model. By including year data as input, we may be able forego the [positional encoding](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html#positional-encoding), but it depends somewhat on how we want to handle missing data.
+The model will take as input a sequence of "rows," where each row describes a person's info for one year and contain things like their salary, job title, company, and sector for that year. We may also want to include the year in question, and possibly how many years of experience (or how many years at that position) that person has in the rows of information inputted to the model. By including year data as input, we may be able to forego the [positional encoding](https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html#positional-encoding), but it depends somewhat on how we want to handle missing data.
 
 #### Embedding String Fields
 

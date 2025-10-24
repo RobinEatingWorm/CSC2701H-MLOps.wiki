@@ -1,0 +1,6 @@
+[editor.inline-diagnostics]
+cursor-line = "hint"
+
+[editor.soft-wrap]
+enable = true
+wrap-indicator = ""
