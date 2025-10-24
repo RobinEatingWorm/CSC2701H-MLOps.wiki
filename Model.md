@@ -26,7 +26,7 @@ We can use [torch.nn.TransformerEncoder](https://docs.pytorch.org/docs/stable/ge
 
 ## Training
 
-Training should also be relatively straightforward, we just need to extract people's career path from our data, use that as the sequence of rows for input to our model, and use their salaries shifted by 1 as the output. I think it would be helpful to use a framework like [PyTorch-Lightning](https://github.com/Lightning-AI/pytorch-lightning) to help make training easier to implement.
+Training should also be relatively straightforward, we just need to extract people's career path from our data, use that as the sequence of rows for input to our model, and use their salaries shifted by 1 as the output. I think it would be helpful to use a framework like [PyTorch-Lightning](https://github.com/Lightning-AI/pytorch-lightning) to help make training easier to implement. After looking into it, I think [PyTorch-Ignite](https://pytorch-ignite.ai/) has a better and simpler interface, so I'd like to use that instead, but PyTorch-Lightning is the more popular framework, so I could be convinced to use that instead.
 
 ## Interpretation
 
