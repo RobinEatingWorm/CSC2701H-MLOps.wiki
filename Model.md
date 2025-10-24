@@ -14,6 +14,8 @@ The model will take as input a sequence of "rows," where each row describes a pe
 
 We will need some way to turn string fields like job title into vectors. I see two primary ways of doing this, we use a general embedding like word2vec, or we treat it as categorical data and encode them as one-hot vectors. It will be much simpler to do the latter, but our model will only be able to handle a predefined list for that field. Nevertheless, I think that is what we should try first given the complication in trying to do something more general.
 
+It looks like we can use a pretrained model from [SentenceTransformers](https://sbert.net/) to embed sequences of words to a fixed length vector. The available models are listed [here](https://sbert.net/docs/sentence_transformer/pretrained_models.html#original-models), I think we should start with `all-MiniLM-L6-v2`, and if it doesn't work try `all-mpnet-base-v2`.
+
 ### Outputs
 
 The model will output a single value for each row in the sequence. This value will be the model's prediction for this person's salary for next year, based on all rows in the sequence up to and including (but not any ahead of) the corresponding row in the input.
